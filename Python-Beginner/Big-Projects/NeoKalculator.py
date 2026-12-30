@@ -27,6 +27,7 @@ def power(num1,num2):
     return num1 ** num2
 
 def kalc():
+    print()
     while True:
         NumList = []
         for i in range(2):
@@ -42,13 +43,12 @@ def kalc():
                     print(RED + "ERROR: ENTER A NUMBER" + RESET)
             
             if i < 1:
-                while True:
-                    try:
+                    majestic(GREEN + "Enter Calculation Method")
+                    calc = input(": " + RESET)
+                    while calc not in ["+", "-", "*", "/", "**"]:
+                        print(RED + "ERROR: ENTER A USABLE CALCULATION METHOD" + RESET)
                         majestic(GREEN + "Enter Calculation Method")
                         calc = input(": " + RESET)
-                        break
-                    except:
-                        print(RED + "ERROR: ENTER A USABLE CALCULATION METHOD" + RESET)
 
         match calc:
             case "+":
