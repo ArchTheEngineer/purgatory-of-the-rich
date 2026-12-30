@@ -30,16 +30,26 @@ def kalc():
     while True:
         NumList = []
         for i in range(2):
-            majestic(sentence=GREEN + "Enter Number")
-            num = float(input(RESET + ": "))
-            NumList.append(num)
+            num = 0
+            while True:
+                try:
+                    majestic(sentence=GREEN + "Enter Number")
+                    num = float(input(RESET + ": "))
+                    NumList.append(num)
+                    break
+
+                except ValueError:
+                    print(RED + "ERROR: ENTER A NUMBER" + RESET)
+            
             if i < 1:
-                majestic(GREEN + "Enter Calculation Method")
-                calc = input(": " + RESET)
-                while calc != "+" and calc != "-" and calc != "*" and calc != "/" and calc != "**":
-                    print("ERROR: NOT A USABLE CALCULATION METHOD ENTERED!!!")
-                    majestic("Enter Calculation Method")
-                    calc = input(": ")
+                while True:
+                    try:
+                        majestic(GREEN + "Enter Calculation Method")
+                        calc = input(": " + RESET)
+                        break
+                    except:
+                        print(RED + "ERROR: ENTER A USABLE CALCULATION METHOD" + RESET)
+
         match calc:
             case "+":
                 print()
