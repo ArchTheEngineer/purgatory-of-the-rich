@@ -32,73 +32,71 @@ def power(num1,num2):
 def kalc():
     print()
     while True:
+        majestic(f"(Enter 9 To Quit At The Calculation Method Part)")
+        print()
         NumList = []
         for i in range(2):
             num = 0
-            while True:
-                try:
-                    majestic(f"(Enter 9 To Quit At The Calculation Method Part)")
-                    print()
-                    majestic(sentence=GREEN + "Enter Number")
-                    num = float(input(RESET + ": "))
-                except ValueError:
-                    print(RED + "ERROR: ENTER A NUMBER" + RESET)
+            try:
+                majestic(sentence=GREEN + "Enter Number")
+                num = float(input(RESET + ": "))
+                NumList.append(num)
+            except ValueError:
+                print(RED + "ERROR: ENTER A NUMBER" + RESET)
 
-                if i < 1:
-                    majestic(GREEN + "Enter Calculation Method")
-                    calc = input(": " + RESET).upper()
-                    if calc == "9":
-                        break
-                    while calc not in ["+", "-", "*", "/", "**","9"]:
-                        print(RED + "ERROR: ENTER A USABLE CALCULATION METHOD" + RESET)
-                        majestic(GREEN + "Enter Calculation Method")
-                        calc = input(": " + RESET)
+            if i < 1:
+                majestic(GREEN + "Enter Calculation Method")
+                calc = input(": " + RESET).upper()
+                # the quit loop
                 if calc == "9":
                     break
-            if calc == "9":
-                break
-                if i < 1 and num == 0 and calc == "/":
-                    while True:
-                        print(RED + "ERROR: CAN'T DIVIDE BY ZERO" + RESET)
-                        try:
-                            majestic(sentence=GREEN + "Enter Number")
-                            num = float(input(RESET + ": "))
-                            NumList.append(num)
-                            break
-                    
-                        except ValueError:
-                            print(RED + "ERROR: ENTER A NUMBER" + RESET)
-                            if calc == "/" and NumList[1] == 0:
-                                print(RED + "ERROR: CAN'T DIVIDE BY ZERO" + RESET)
-                                continue
+                while calc not in ["+", "-", "*", "/", "**","9"]:
+                    print(RED + "ERROR: ENTER A USABLE CALCULATION METHOD" + RESET)
+                    majestic(GREEN + "Enter Calculation Method")
+                    calc = input(": " + RESET)
+            if i < 1 and num == 0 and calc == "/":
+                while True:
+                    print(RED + "ERROR: CAN'T DIVIDE BY ZERO" + RESET)
+                    try:
+                        majestic(sentence=GREEN + "Enter Number")
+                        num = float(input(RESET + ": "))
+                        NumList.append(num)
+                        break
+                
+                    except ValueError:
+                        print(RED + "ERROR: ENTER A NUMBER" + RESET)
+                        if calc == "/" and NumList[1] == 0:
+                            print(RED + "ERROR: CAN'T DIVIDE BY ZERO" + RESET)
+                            continue
 
         match calc:
             case "+":
                 print()
-                majestic(f"{NumList[0]} {CYAN}+{RESET} {NumList[1]} ={RESET} {CYAN}{add(num1=NumList[0], num2=NumList[1])}")
+                majestic(f"{NumList[0]} {CYAN}+{RESET} {NumList[1]} ={RESET} {CYAN}{add(num1=NumList[0], num2=NumList[1])}{RESET}")
                 print()
 
             case "-":
                 print()
-                majestic(f"{NumList[0]} {CYAN}-{RESET} {NumList[1]} ={RESET} {CYAN}{sub(num1=NumList[0], num2=NumList[1])}")
+                majestic(f"{NumList[0]} {CYAN}-{RESET} {NumList[1]} ={RESET} {CYAN}{sub(num1=NumList[0], num2=NumList[1])}{RESET}")
                 print()
 
             case "*":
                 print()
-                majestic(f"{NumList[0]} {CYAN}*{RESET} {NumList[1]} ={RESET} {CYAN}{multi(num1=NumList[0], num2=NumList[1])}")
+                majestic(f"{NumList[0]} {CYAN}*{RESET} {NumList[1]} ={RESET} {CYAN}{multi(num1=NumList[0], num2=NumList[1])}{RESET}")
                 print()
                 
             case "/":
                 print()
-                majestic(f"{NumList[0]} {CYAN}/{RESET} {NumList[1]} ={RESET} {CYAN}{div(num1=NumList[0], num2=NumList[1])}")
+                majestic(f"{NumList[0]} {CYAN}/{RESET} {NumList[1]} ={RESET} {CYAN}{div(num1=NumList[0], num2=NumList[1])}{RESET}")
                 print()
 
             case "**":
                 print()
-                majestic(f"{NumList[0]} {CYAN}**{RESET} {NumList[1]} {CYAN}={RESET} {CYAN}{power(num1=NumList[0], num2=NumList[1])}")
+                majestic(f"{NumList[0]} {CYAN}**{RESET} {NumList[1]} {CYAN}={RESET} {CYAN}{power(num1=NumList[0], num2=NumList[1])}{RESET}")
                 print()
             case "9":
                 break
+
 
 
                 
@@ -143,24 +141,27 @@ while True:
     print(f"| 3) Quit                      |")
     print("|______________________________|")
     print(RESET)
-    majestic(f"Enter The Option {CYAN}You{RESET} Want To Use")
-    option = int(input((": ")))
-    match option:
-        case 3:
-            break
-        case 2:
-            while True:
-                quizNum1 = r.randrange(1,1001)
-                quizNum2 = r.randrange(1,quizNum1)
-                quizCalc = ["+", "-", "*", "/", "**"]
-                listList = int(r.randrange(0,5))
-                quizCalc = quizCalc[listList]
-                majestic(f"{quizNum1:.0f} {CYAN + quizCalc} {RESET}{quizNum2:.0f}")
-                Answer = input(F" {CYAN}= {RESET}").capitalize()
-                if Answer == "Q":
-                    break
-                else:
-                    Answer = float(Answer)
-                Quiz(quizNum1=quizNum1,quizNum2=quizNum2,quizCalc=quizCalc, Ans=Answer)
-        case 1:
-            kalc()
+    try:
+        majestic(f"Enter The Option {CYAN}You{RESET} Want To Use")
+        option = int(input((": ")))
+        match option:
+            case 3:
+                break
+            case 2:
+                while True:
+                    quizNum1 = r.randrange(1,1001)
+                    quizNum2 = r.randrange(1,quizNum1)
+                    quizCalc = ["+", "-", "*", "/", "**"]
+                    listList = int(r.randrange(0,5))
+                    quizCalc = quizCalc[listList]
+                    majestic(f"{quizNum1:.0f} {CYAN + quizCalc} {RESET}{quizNum2:.0f}")
+                    Answer = input(F" {CYAN}= {RESET}").capitalize()
+                    if Answer == "Q":
+                        break
+                    else:
+                        Answer = float(Answer)
+                    Quiz(quizNum1=quizNum1,quizNum2=quizNum2,quizCalc=quizCalc, Ans=Answer)
+            case 1:
+                kalc()
+    except ValueError:
+        print(f"{RED}ERROR: ENTER ONE OF THE OPTIONS!!!{RESET}")
