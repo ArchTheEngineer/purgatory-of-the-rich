@@ -38,7 +38,7 @@ def kalc():
             while True:
                 try:
                     majestic(sentence=GREEN + "Enter Number")
-                    num = float(input(RESET + ": "))
+                    num = input(RESET + ": ")
                     NumList.append(num)
                     break
 
@@ -118,17 +118,40 @@ def Quiz(quizNum1, quizNum2, quizCalc, Ans):
             else:
                 print("FALSE!")
         case "**":
-            if quizNum1 + quizNum2 == Ans:
+            if quizNum1 ** quizNum2 == Ans:
                 print("CORRECT!")
             else:
                 print("FALSE!")
 
+# The code itself
 while True:
-    quizNum1 = r.randrange(1,10001)
-    quizNum2 = r.randrange(1,10001)
-    quizCalc = ["+", "-", "*", "/", "**"]
-    list = int(r.randrange(0,5))
-    quizCalc = quizCalc[list]
-    majestic(f"{quizNum1:.0f} {quizCalc} {quizNum2:.0f}")
-    Ans = float(input(" = "))
-    Quiz(quizNum1=quizNum1,quizNum2=quizNum2,quizCalc=quizCalc, Ans=Ans)
+    print(GREEN)
+    print(f" ______________________________")
+    print(f"|             MENU             |")
+    print(f"|                              |")
+    print(f"| 1) Calculator                |")
+    print(f"| 2) Quiz                      |")
+    print(f"| 3) Quit                      |")
+    print("|______________________________|")
+    print(RESET)
+    majestic(f"Enter The Option {CYAN}You{RESET} Want To Use")
+    option = int(input((": ")))
+    match option:
+        case 3:
+            break
+        case 2:
+            while True:
+                quizNum1 = r.randrange(1,1001)
+                quizNum2 = r.randrange(1,quizNum1)
+                quizCalc = ["+", "-", "*", "/", "**"]
+                listList = int(r.randrange(0,5))
+                quizCalc = quizCalc[listList]
+                majestic(f"{quizNum1:.0f} {quizCalc} {quizNum2:.0f}")
+                Answer = input(" = ").capitalize()
+                if Answer == "Q":
+                    break
+                else:
+                    Answer = float(Answer)
+                Quiz(quizNum1=quizNum1,quizNum2=quizNum2,quizCalc=quizCalc, Ans=Answer)
+        case 1:
+            kalc()
