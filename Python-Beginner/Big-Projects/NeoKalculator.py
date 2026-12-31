@@ -47,10 +47,16 @@ def kalc():
                 if i < 1:
                     majestic(GREEN + "Enter Calculation Method")
                     calc = input(": " + RESET).upper()
+                    if calc == "9":
+                        break
                     while calc not in ["+", "-", "*", "/", "**","9"]:
                         print(RED + "ERROR: ENTER A USABLE CALCULATION METHOD" + RESET)
                         majestic(GREEN + "Enter Calculation Method")
                         calc = input(": " + RESET)
+                if calc == "9":
+                    break
+            if calc == "9":
+                break
                 if i < 1 and num == 0 and calc == "/":
                     while True:
                         print(RED + "ERROR: CAN'T DIVIDE BY ZERO" + RESET)
