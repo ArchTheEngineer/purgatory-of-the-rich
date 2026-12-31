@@ -1,4 +1,5 @@
 import time as t
+import random as r
 
 RED = "\033[31m"
 GREEN = "\033[32m"
@@ -6,7 +7,6 @@ CYAN = "\033[36m"
 RESET = "\033[0m"
 
 def majestic(sentence):
-    sentence = list(sentence)
     for i in sentence:
         print(i, end= "", flush=True)
         t.sleep(0.045)
@@ -64,8 +64,9 @@ def kalc():
                     
                     except ValueError:
                         print(RED + "ERROR: ENTER A NUMBER" + RESET)
-                    except ZeroDivisionError:
-                        print(RED + "ERROR: CAN'T CALCULATION DIVISION BY ZERO" + RESET)
+                        if calc == "/" and NumList[1] == 0:
+                            print(RED + "ERROR: CAN'T DIVIDE BY ZERO" + RESET)
+                            continue
 
         match calc:
             case "+":
@@ -94,4 +95,40 @@ def kalc():
                 print()
         t.sleep(0.35)
 
-kalc()
+def Quiz(quizNum1, quizNum2, quizCalc, Ans):
+    match quizCalc:
+        case "+":
+            if quizNum1 + quizNum2 == Ans:
+                print("CORRECT!")
+            else:
+                print("FALSE!")
+        case "-":
+            if quizNum1 - quizNum2 == Ans:
+                print("CORRECT!")
+            else:
+                print("FALSE!")
+        case "*":
+            if quizNum1 * quizNum2 == Ans:
+                print("CORRECT!")
+            else:
+                print("FALSE!")
+        case "/":
+            if quizNum1 / quizNum2 == Ans:
+                print("CORRECT!")
+            else:
+                print("FALSE!")
+        case "**":
+            if quizNum1 + quizNum2 == Ans:
+                print("CORRECT!")
+            else:
+                print("FALSE!")
+
+while True:
+    quizNum1 = r.randrange(1,10001)
+    quizNum2 = r.randrange(1,10001)
+    quizCalc = ["+", "-", "*", "/", "**"]
+    list = int(r.randrange(0,5))
+    quizCalc = quizCalc[list]
+    majestic(f"{quizNum1:.0f} {quizCalc} {quizNum2:.0f}")
+    Ans = float(input(" = "))
+    Quiz(quizNum1=quizNum1,quizNum2=quizNum2,quizCalc=quizCalc, Ans=Ans)
